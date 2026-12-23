@@ -65,13 +65,12 @@ int main()
     // Параметры моделирования
     double dt = 0.001;
     double Tc = T1 + T2 + T3 + T4;
-    double Tizm = 3.0 * Tc;
 
-    int N = (int)(Tizm / dt + 0.5);
+    // Один период сигнала
+    int N = (int)(Tc / dt);
 
     double t, s;
 
-    // Открытие файла для записи
     FILE *file = fopen("signal_C.txt", "w");
 
     if (file == NULL)
@@ -81,7 +80,7 @@ int main()
     }
 
     // Формирование и запись сигнала
-    for (int i = 0; i <= N; i++)
+    for (int i = 0; i < N; i++)
     {
         t = i * dt;
 
@@ -95,8 +94,7 @@ int main()
 
     printf("Моделирование завершено.\n");
     printf("Период сигнала: %.2f c\n", Tc);
-    printf("Время моделирования: %.2f c\n", Tizm);
-    printf("Количество точек: %d\n", N + 1);
+    printf("Количество точек: %d\n", N);
     printf("Результаты записаны в signal_C.txt\n");
 
     return 0;
