@@ -1,43 +1,30 @@
-% Загрузка данных
+% Загрузка результатов
 data_C = readmatrix('signal_C.txt');
 data_MATLAB = readmatrix('signal_MATLAB.txt');
 
-% Разделение столбцов
 t_C = data_C(:,1);
 s_C = data_C(:,2);
 
 t_MATLAB = data_MATLAB(:,1);
 s_MATLAB = data_MATLAB(:,2);
 
-% Проверка количества точек
-fprintf('Количество точек C: %d\n', length(s_C));
-fprintf('Количество точек MATLAB: %d\n', length(s_MATLAB));
+% Проверка совпадения временных точек
+if length(t_C) ~= length(t_MATLAB) || any(t_C ~= t_MATLAB)
+    error('Временные отсчеты не совпадают!');
+end
 
-% Разность сигналов
+% Вычисление погрешности
 difference = s_C - s_MATLAB;
-fprintf('Максимальная разность: %.15e\n', max(abs(difference)));
-fprintf('Минимальная разность: %.15e\n', min(difference));
-fprintf('Средняя разность: %.15e\n', mean(difference));
-
-% Масштабирование графика разности
-figure;
-plot(t_C, difference, 'k');
-grid on;
-xlabel('Время, с');
-ylabel('Разность, В');
-title('Разность сигналов');
-ylim([-1e-9 1e-9]);
-% Максимальная абсолютная погрешность
 max_error = max(abs(difference));
 
-fprintf('Максимальная погрешность: %.12e\n', max_error);
+fprintf('Количество отсчетов: %d\n', length(s_C));
+fprintf('Максимальная погрешность: %.12e В\n', max_error);
 
-% Построение графиков
+% Сравнение сигналов
 figure;
 
-plot(t_C, s_C, 'm', 'LineWidth', 1.5);
+plot(t_C, s_C, 'b', 'LineWidth', 1.5);
 hold on;
-
 plot(t_MATLAB, s_MATLAB, 'r--', 'LineWidth', 1.2);
 
 grid on;
@@ -46,13 +33,17 @@ ylabel('Амплитуда, В');
 title('Сравнение сигналов C и MATLAB');
 
 legend('C', 'MATLAB');
+xlim([0 1.15]);
+
+% Перевод разности в нановольты
+difference_nV = difference * 1e9;
 
 % График разности
 figure;
 
-plot(t_C, difference, 'b', 'LineWidth', 1.2);
+plot(t_C, difference_nV, 'b', 'LineWidth', 1.2);
 
 grid on;
 xlabel('Время, с');
-ylabel('Разность, В');
+ylabel('Разность, нВ');
 title('Разность сигналов C и MATLAB');

@@ -1,0 +1,53 @@
+
+% Загрузка данных
+data_C = readmatrix('signal_C.txt');
+data_MATLAB = readmatrix('signal_MATLAB.txt');
+
+% Разделение столбцов
+t_C = data_C(:,1);
+s_C = data_C(:,2);
+
+t_MATLAB = data_MATLAB(:,1);
+s_MATLAB = data_MATLAB(:,2);
+
+% Проверка количества точек
+fprintf('Количество точек C: %d\n', length(s_C));
+fprintf('Количество точек MATLAB: %d\n', length(s_MATLAB));
+
+% Вычисление разности
+difference = s_C - s_MATLAB;
+
+% Расчет погрешностей
+max_error = max(abs(difference));
+mean_error = mean(difference);
+
+fprintf('Максимальная погрешность: %.15e В\n', max_error);
+fprintf('Средняя разность: %.15e В\n', mean_error);
+
+% Сравнение исходных сигналов
+figure;
+
+plot(t_C, s_C, 'b', 'LineWidth', 1.5);
+hold on;
+plot(t_MATLAB, s_MATLAB, 'r--', 'LineWidth', 1.2);
+
+grid on;
+xlabel('Время, с');
+ylabel('Амплитуда, В');
+title('Сравнение сигналов C и MATLAB');
+legend('C', 'MATLAB');
+
+% График разности
+figure;
+
+plot(t_C, difference * 1e9, '', 'LineWidth', 1);
+hold on;
+
+yline(0, 'r--', 'LineWidth', 1);
+
+grid on;
+xlabel('Время, с');
+ylabel('Разность, нВ');
+title('Погрешность сравнения сигналов C и MATLAB');
+
+ylim([-0.06 0.06]);
