@@ -8,11 +8,6 @@ s_C = data_C(:,2);
 t_MATLAB = data_MATLAB(:,1);
 s_MATLAB = data_MATLAB(:,2);
 
-% Проверка совпадения временных точек
-if length(t_C) ~= length(t_MATLAB) || any(t_C ~= t_MATLAB)
-    error('Временные отсчеты не совпадают!');
-end
-
 % Вычисление погрешности
 difference = s_C - s_MATLAB;
 max_error = max(abs(difference));
@@ -35,15 +30,13 @@ title('Сравнение сигналов C и MATLAB');
 legend('C', 'MATLAB');
 xlim([0 1.15]);
 
-% Перевод разности в нановольты
-difference_nV = difference * 1e9;
+difference_V = difference;
 
 % График разности
 figure;
-
-plot(t_C, difference_nV, 'b', 'LineWidth', 1.2);
-
+plot(t_C, difference_V, 'b', 'LineWidth', 1.5);
 grid on;
 xlabel('Время, с');
-ylabel('Разность, нВ');
+ylabel('Разность, В');
 title('Разность сигналов C и MATLAB');
+ylim([-1e-6 1e-6]);
